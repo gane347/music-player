@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react"; 
 import useSound from "use-sound"; // for handling the sound
-import qala from "../assets/qala.mp3"; // importing the music
 import { AiFillPlayCircle, AiFillPauseCircle } from "react-icons/ai"; // icons for play and pause
 import { BiSkipNext, BiSkipPrevious } from "react-icons/bi"; // icons for next and previous track
 import { IconContext } from "react-icons"; // for customazing the icons
 
-export default function Player() {
+export default function Player({ song, onEnded }) {
     const [isPlaying, setIsPlaying] = useState(false);
-    const [play, { pause, duration, sound }] = useSound(qala);
+    const [play, { pause, duration, sound }] = useSound(song.src, { onEnded });
     const [currTime, setCurrTime] = useState({
         min: "",
         sec: "",
@@ -20,13 +19,6 @@ export default function Player() {
     }; // total duration of the audio in minutes and seconds
 
     useEffect(() => {
-        const sec = duration / 1000;
-        const min = Math.floor(sec / 60);
-        const secRemain = Math.floor(sec % 60);
-        const time = {
-            min: min,
-            sec: secRemain
-        };
         const interval = setInterval(() => {
         if (sound) {
             setSeconds(sound.seek([])); // setting the seconds state with the current state
@@ -60,8 +52,8 @@ export default function Player() {
             alt="music cover"
         />
         <div>
-            <h3 className="title">Rubaiyyan</h3>
-            <p className="subTitle">Qala</p>
+            <h3 className="title">{song.title}</h3>
+            <p className="subTitle">{song.artist}</p>
         </div>
             <div>
                 <div className="time">
