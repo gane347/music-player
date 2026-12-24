@@ -1,5 +1,6 @@
 import './App.css';
 import Player from './component/Player';
+import SongBrowser from './component/SongBrowser';
 import { getSongs } from "./songs";
 import { useEffect, useState } from 'react';
 
@@ -16,17 +17,14 @@ function App() {
 
   return (
     <div className="App">
-      <ul>
-        {songs.map((song, i) => (
-          <li key={song.id}>
-            <button onClick={() => setIndex(i)}>
-              {song.title}
-            </button>
-          </li>
-        ))}
-      </ul>
+      <Player song={current} onEnded={playNext} />
 
-      {current && <Player song={current} onEnded={playNext} />}
+      <SongBrowser
+        songs={songs}
+        currentId={current?.id}
+        onSelect={(id) => setIndex(songs.findIndex((s) => s.id === id))}
+      />
+
     </div>
   );
 }

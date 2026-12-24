@@ -16,5 +16,7 @@ export async function getSongs(signal) {
     duration: toSeconds(p.length),
     moods: p.feel?.split(",").map((m) => m.trim()) ?? [],
     bpm: p.bpm ? Number(p.bpm) : null,
+    genre: p.genre ?? null,
+    instruments: p.instruments?.split(",").map((i) => i.trim()) ?? [],
   }));
 }

@@ -1,0 +1,26 @@
+.song-browser { max-width: 600px; margin: 0 auto; padding: 16px 16px 140px; }
+
+.moods, .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.moods button, .filters button {
+  padding: 6px 14px;
+  border: 1px solid #8884;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.moods button[aria-pressed="true"], .filters button[aria-pressed="true"] { background: #000000; color: white; }
+
+.songs { list-style: none; margin: 0; padding: 0; }
+.songs button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-bottom: 1px solid #8883;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.songs button:hover { background: #8882; }
+.songs button[aria-current="true"] { color: #000000; font-weight: bold; }

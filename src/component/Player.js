@@ -5,6 +5,9 @@ import { BiSkipNext, BiSkipPrevious } from "react-icons/bi"; // icons for next a
 import { IconContext } from "react-icons"; // for customazing the icons
 
 export default function Player({ song, onEnded }) {
+    const emptySong = { title: "", artist: "", src: "" };
+    if (!song) song = emptySong;
+
     const [isPlaying, setIsPlaying] = useState(false);
     const [play, { pause, duration, sound }] = useSound(song.src, { onEnded });
     const [currTime, setCurrTime] = useState({
@@ -48,7 +51,7 @@ export default function Player({ song, onEnded }) {
         <h2>Playing Now</h2>
         <img
             className="musicCover"
-            src="https://picsum.photos/200/200"
+            src={`https://picsum.photos/seed/${song.id}/200`}
             alt="music cover"
         />
         <div>
