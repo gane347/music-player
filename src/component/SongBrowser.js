@@ -1,25 +1,51 @@
 import { useState } from "react";
 import "./SongBrowser.css";
 
+const genreNames = {
+    2: "African",
+    3: "Blues",
+    4: "Classical",
+    5: "Contemporary",
+    6: "Disco",
+    7: "Electronica",
+    8: "Funk",
+    9: "Holiday",
+    10: "Horror",
+    11: "Jazz",
+    12: "Latin",
+    13: "Modern",
+    15: "Polka",
+    16: "Pop",
+    18: "Reggae",
+    19: "Rock",
+    20: "Silent Film Score",
+    21: "Ska",
+    22: "Soundtrack",
+    23: "Stings",
+    24: "Unclassifiable",
+    25: "World",
+    26: "Urban",
+};
+
 export default function SongBrowser({ songs, currentId, onSelect }) {
     const [filter, setFilter] = useState("Genre");
-    const [mood, setMood] = useState("All");
-    const [genre, setGenre] = useState("All");
+    const [mood, setMood] = useState("All moods");
+    const [genre, setGenre] = useState("All genres");
     const [instruments, setInstruments] = useState([]);
 
-    const moods = ["All", ...[...new Set(songs.flatMap((s) => s.moods))].filter(Boolean).sort()];
-    const genres = ["All", ...[...new Set(songs.map((s) => s.genre))].filter(Boolean).sort()];
-    const instrumentList = ["All", ...[...new Set(songs.flatMap((s) => s.instruments))].filter(Boolean).sort()];
+    const moods = ["All moods", ...[...new Set(songs.flatMap((s) => s.moods))].filter(Boolean).sort()];
+    const genres = ["All genres", ...[...new Set(songs.map((s) => s.genre))].filter(Boolean).sort()];
+    const instrumentList = ["All instruments", ...[...new Set(songs.flatMap((s) => s.instruments))].filter(Boolean).sort()];
     const visible = filter === "Genre"
-        ? genre === "All"
+        ? genre === "All genres"
             ? songs
             : songs.filter((s) => s.genre === genre)
         : filter === "Mood"
-            ? mood === "All"
+            ? mood === "All moods"
                 ? songs
                 : songs.filter((s) => s.moods.includes(mood))
             : filter === "Instruments"
-                ? instruments.includes("All")
+                ? instruments.includes("All instruments")
                     ? songs
                     : songs.filter((s) => instruments.every((i) => s.instruments.includes(i)))
                 : songs;
@@ -42,7 +68,7 @@ export default function SongBrowser({ songs, currentId, onSelect }) {
         ))}
         {filter === "Genre" && genres.map((g) => (
             <button key={g} onClick={() => setGenre(g)} aria-pressed={g === genre}>
-            {g}
+            {g === "All genres" ? g : genreNames[g]}
             </button>
         ))}
         {filter === "Instruments" && instrumentList.map((i) => (
