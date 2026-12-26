@@ -43,6 +43,22 @@
 input[type="range"] {
   background-color: #27ae60;
 }
+.songInfo {
+  width: 80%;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.songInfo p {
+  font-size: smaller;
+  margin-top: 1em;
+  margin-bottom: -0.5em;
+}
+
+.credit {
+  color: #828282;
+  font-size: smaller;
+}
 
 @media (max-width: 900px) {
   .component {

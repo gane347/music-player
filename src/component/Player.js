@@ -6,7 +6,7 @@ import { IconContext } from "react-icons"; // for customazing the icons
 import "./Player.css";
 
 export default function Player({ song, onEnded, onPlayPrevious, onPlayNext }) {
-    const emptySong = { title: "", artist: "", src: "" };
+    const emptySong = { title: "", artist: "", src: "", instruments: [], genre: "", bpm: "", description: "", uploaded: "", credit: "" };
     if (!song) song = emptySong;
 
     const [isPlaying, setIsPlaying] = useState(false);
@@ -112,6 +112,20 @@ export default function Player({ song, onEnded, onPlayPrevious, onPlayNext }) {
             </IconContext.Provider>
             </button>
         </div>
+        {(song !== emptySong) && (
+            <> 
+                <hr />
+                <div className="songInfo">
+                        <p> {song.description} </p>
+                        <p> uploaded: {song.uploaded} </p>
+                        <p> genre: {song.genre} </p>
+                        <p> bpm: {song.bpm} </p>
+                        <p> instruments: {song.instruments.join(", ")} </p>
+                        <p className="credit"> {song.credit} </p>
+                </div>
+            </>
+            )
+        }
         </div>
     );
 }
