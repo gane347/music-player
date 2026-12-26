@@ -1,17 +1,17 @@
 {
   "files": {
-    "main.css": "/music-player/static/css/main.f43b8539.css",
-    "main.js": "/music-player/static/js/main.d0312f1b.js",
+    "main.css": "/music-player/static/css/main.54c251c5.css",
+    "main.js": "/music-player/static/js/main.ebc728d2.js",
     "static/js/885.7ee852f8.chunk.js": "/music-player/static/js/885.7ee852f8.chunk.js",
     "static/js/453.190260d0.chunk.js": "/music-player/static/js/453.190260d0.chunk.js",
     "index.html": "/music-player/index.html",
-    "main.f43b8539.css.map": "/music-player/static/css/main.f43b8539.css.map",
-    "main.d0312f1b.js.map": "/music-player/static/js/main.d0312f1b.js.map",
+    "main.54c251c5.css.map": "/music-player/static/css/main.54c251c5.css.map",
+    "main.ebc728d2.js.map": "/music-player/static/js/main.ebc728d2.js.map",
     "885.7ee852f8.chunk.js.map": "/music-player/static/js/885.7ee852f8.chunk.js.map",
     "453.190260d0.chunk.js.map": "/music-player/static/js/453.190260d0.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.f43b8539.css",
-    "static/js/main.d0312f1b.js"
+    "static/css/main.54c251c5.css",
+    "static/js/main.ebc728d2.js"
   ]
 }
