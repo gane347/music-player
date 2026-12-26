@@ -62,3 +62,63 @@ body {
   align-items: start;
   margin: 0 auto;
 }
+
+@media (max-width: 800px) {
+  .content {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .content > * {
+    width: 100%;
+    min-width: 0;
+  }
+    .content, .left-column {
+    height: auto;
+  }
+
+  .left-column, .song-browser {
+    flex: none;
+  }
+
+  .title-box {
+    height: 140px;
+  }
+  .content {
+    width: 100%;
+    padding: 0 16px;
+  }
+
+  .content > * {
+    width: 100%;
+    max-width: 420px;
+    min-width: 0;
+  }
+
+  .content div .component {
+    margin-left: 0;
+  }
+  .song-browser {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .component, .filters, .moods, .animated-list {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+.title-box {
+  height: 220px;
+  margin-bottom: -100px;
+}
+
+.title-box > * {
+  height: 100% !important;
+  min-height: 0 !important;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
