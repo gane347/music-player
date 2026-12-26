@@ -1,6 +1,13 @@
 .song-browser { max-width: 600px; margin: 0 auto; padding: 16px 16px 140px; }
 
-.moods, .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.moods, .filters { 
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+  max-height: 150px;
+  overflow-y: auto;
+}
 .moods button, .filters button {
   padding: 6px 14px;
   border: 1px solid #8884;
@@ -11,7 +18,14 @@
 }
 .moods button[aria-pressed="true"], .filters button[aria-pressed="true"] { background: #000000; color: white; }
 
-.songs { list-style: none; margin: 0; padding: 0; }
+.songs { 
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
 .songs button {
   width: 100%;
   padding: 12px;
