@@ -4,7 +4,7 @@ const toSeconds = (time = "") =>
   time.split(":").reduce((total, part) => total * 60 + Number(part), 0);
 
 export async function getSongs(signal) {
-  const res = await fetch(`/pieces.json`, { signal });
+  const res = await fetch(`${process.env.PUBLIC_URL}/pieces.json`, { signal });
   if (!res.ok) throw new Error(`Could not load songs (${res.status})`);
   const pieces = await res.json();
 

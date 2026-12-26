@@ -1,8 +1,8 @@
 {
-  "name": "react-music-player",
+  "name": "music-player",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://gane347.github.io/music-player",
+  "homepage": "https://gane347.github.io/music-player/",
   "dependencies": {
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.9.1",
