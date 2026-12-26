@@ -3,6 +3,7 @@ import useSound from "use-sound"; // for handling the sound
 import { AiFillPlayCircle, AiFillPauseCircle } from "react-icons/ai"; // icons for play and pause
 import { BiSkipNext, BiSkipPrevious } from "react-icons/bi"; // icons for next and previous track
 import { IconContext } from "react-icons"; // for customazing the icons
+import "./Player.css";
 
 export default function Player({ song, onEnded }) {
     const emptySong = { title: "", artist: "", src: "" };
