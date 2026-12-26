@@ -68,3 +68,9 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Credits
+- The main player was made with the help of this tutorial: https://dev.to/documatic/building-a-music-player-in-react-2aa4
+
+- All music rights go to Kevin MacLeod (incompetech.com)  
+ Licensed under Creative Commons: By Attribution 4.0  
+https://creativecommons.org/licenses/by/4.0/
