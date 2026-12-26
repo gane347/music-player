@@ -5,7 +5,7 @@ import { BiSkipNext, BiSkipPrevious } from "react-icons/bi"; // icons for next a
 import { IconContext } from "react-icons"; // for customazing the icons
 import "./Player.css";
 
-export default function Player({ song, onEnded }) {
+export default function Player({ song, onEnded, onPlayPrevious, onPlayNext }) {
     const emptySong = { title: "", artist: "", src: "" };
     if (!song) song = emptySong;
 
@@ -88,7 +88,7 @@ export default function Player({ song, onEnded }) {
                 />
             </div>
         <div>
-            <button className="playButton">
+            <button className="playButton" onClick={onPlayPrevious}>
             <IconContext.Provider value={{ size: "3em", color: "#27AE60" }}>
                 <BiSkipPrevious />
             </IconContext.Provider>
@@ -106,7 +106,7 @@ export default function Player({ song, onEnded }) {
                 </IconContext.Provider>
             </button>
             )}
-            <button className="playButton">
+            <button className="playButton" onClick={() => onPlayNext(song.id)}>
             <IconContext.Provider value={{ size: "3em", color: "#27AE60" }}>
                 <BiSkipNext />
             </IconContext.Provider>
