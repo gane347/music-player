@@ -1,5 +1,7 @@
 import './App.css';
 import Player from './component/Player';
+import DotGrid from './component/reactbits/DotGrid';
+import ParticleText from './component/reactbits/ParticleText';
 import SongBrowser from './component/SongBrowser';
 import { getSongs } from "./songs";
 import { useEffect, useState } from 'react';
@@ -46,15 +48,43 @@ function App() {
 
   return (
     <div className="App">
-      <Player song={current} onEnded={playNext} onPlayPrevious={playPrevious} onPlayNext={playNext}/>
-
-      <SongBrowser
-        songs={songs}
-        currentId={current?.id}
-        onSelect={selectSong}
-        onPlayNext={addNext}
-      />
-
+      <div className="background">
+        <DotGrid />
+      </div>
+      <div className="content">
+        <div>
+            <ParticleText
+              text="Kevin MacLeod's music explorer"
+              particleSize={4}
+              density={2}
+              color="currentColor"
+              highlightColor="#8e8e98"
+              highlightMode="motion"
+              shape="square"
+              intro="spiral"
+              scatter={240}
+              gatherDuration={2600}
+              stagger={650}
+              clickBurst={false}
+              burstStrength={1.7}
+              pointerRepel={30}
+              repelRadius={150}
+              idleDrift={0.3}
+              trigger="none"
+              fontSize="clamp(3.5rem, 13vw, 9rem)"
+              fontWeight={800}
+              fontFamily="inherit"
+              glow={false}
+            />
+          <Player song={current} onEnded={playNext} onPlayPrevious={playPrevious} onPlayNext={playNext} />
+        </div>
+        <SongBrowser
+          songs={songs}
+          currentId={current?.id}
+          onSelect={selectSong}
+          onPlayNext={addNext}
+        />
+      </div>
     </div>
   );
 }
