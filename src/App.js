@@ -1,7 +1,7 @@
 import './App.css';
 import Player from './component/Player';
 import DotGrid from './component/reactbits/DotGrid';
-import WarpText from './component/reactbits/WarpText';
+import ParticleText from './component/reactbits/ParticleText';
 import SongBrowser from './component/SongBrowser';
 import { getSongs } from "./songs";
 import { useEffect, useState } from 'react';
@@ -53,25 +53,29 @@ function App() {
       </div>
       <div className="content">
         <div>
-          <WarpText
-            text="Kevin MacLeod's music explorer"
-            warpStrength={0.08}
-            warpScale={1.2}
-            speed={100}
-            lens="bulge"
-            pointerInfluence={0.3}
-            pointerStrength={0.13}
-            refraction={0.01}
-            chromatic={0.25}
-            idleDrift={0.2}
-            ripple={false}
-            clickRipple
-            intro={false}
-            fontSize={116}
-            fontWeight={800}
-            fontFamily="inherit"
-            letterSpacing="-0.06em" 
-          />
+            <ParticleText
+              text="Kevin MacLeod's music explorer"
+              particleSize={4}
+              density={2}
+              color="currentColor"
+              highlightColor="#8e8e98"
+              highlightMode="motion"
+              shape="square"
+              intro="spiral"
+              scatter={240}
+              gatherDuration={2600}
+              stagger={650}
+              clickBurst={false}
+              burstStrength={1.7}
+              pointerRepel={30}
+              repelRadius={150}
+              idleDrift={0.3}
+              trigger="none"
+              fontSize="clamp(3.5rem, 13vw, 9rem)"
+              fontWeight={800}
+              fontFamily="inherit"
+              glow={false}
+            />
           <Player song={current} onEnded={playNext} onPlayPrevious={playPrevious} onPlayNext={playNext} />
         </div>
         <SongBrowser
