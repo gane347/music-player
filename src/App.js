@@ -61,7 +61,7 @@ function App() {
               highlightColor="#8e8e98"
               highlightMode="motion"
               shape="square"
-              intro="spiral"
+              intro="scan"
               scatter={240}
               gatherDuration={2600}
               stagger={650}
