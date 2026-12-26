@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/music-player/static/css/main.54c251c5.css",
-    "main.js": "/music-player/static/js/main.27fa4747.js",
+    "main.css": "/music-player/static/css/main.38c05cbc.css",
+    "main.js": "/music-player/static/js/main.6f7b1445.js",
     "static/js/453.190260d0.chunk.js": "/music-player/static/js/453.190260d0.chunk.js",
     "index.html": "/music-player/index.html",
-    "main.54c251c5.css.map": "/music-player/static/css/main.54c251c5.css.map",
-    "main.27fa4747.js.map": "/music-player/static/js/main.27fa4747.js.map",
+    "main.38c05cbc.css.map": "/music-player/static/css/main.38c05cbc.css.map",
+    "main.6f7b1445.js.map": "/music-player/static/js/main.6f7b1445.js.map",
     "453.190260d0.chunk.js.map": "/music-player/static/js/453.190260d0.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.54c251c5.css",
-    "static/js/main.27fa4747.js"
+    "static/css/main.38c05cbc.css",
+    "static/js/main.6f7b1445.js"
   ]
 }
