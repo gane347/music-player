@@ -53,6 +53,7 @@ function App() {
       </div>
       <div className="content">
         <div>
+          <div className="title-box">
             <ParticleText
               text="Kevin MacLeod's music explorer"
               particleSize={4}
@@ -76,6 +77,7 @@ function App() {
               fontFamily="inherit"
               glow={false}
             />
+          </div>
           <Player song={current} onEnded={playNext} onPlayPrevious={playPrevious} onPlayNext={playNext} />
         </div>
         <SongBrowser
