@@ -12,8 +12,8 @@ export default function Player({ song, onEnded }) {
     const [isPlaying, setIsPlaying] = useState(false);
     const [play, { pause, duration, sound }] = useSound(song.src, { onEnded });
     const [currTime, setCurrTime] = useState({
-        min: "",
-        sec: "",
+        min: "0",
+        sec: "0",
     }); // current position of the audio in minutes and seconds
 
     const [seconds, setSeconds] = useState(); // current position of the audio in seconds
@@ -47,12 +47,19 @@ export default function Player({ song, onEnded }) {
     }
     };
 
+    function formatTime(minutes, seconds) {
+        if (isNaN(minutes) || isNaN(seconds)) {
+            return "0:00";
+        }
+        const secondsFormatted = seconds < 10 ? `0${seconds}` : seconds;
+        return `${minutes}:${secondsFormatted}`;
+    }
+
     return (
         <div className="component">
-        <h2>Playing Now</h2>
         <img
             className="musicCover"
-            src={`https://picsum.photos/seed/${song.id}/200`}
+            src={song === emptySong ? `https://placehold.co/200/DDDDDD/FFF?text=No+song+playing` : `https://picsum.photos/seed/${song.id}/200`}
             alt="music cover"
         />
         <div>
@@ -62,10 +69,10 @@ export default function Player({ song, onEnded }) {
             <div>
                 <div className="time">
                 <p>
-                    {currTime.min}:{currTime.sec}
+                    {formatTime(currTime.min, currTime.sec)}
                 </p>
                 <p>
-                    {time.min}:{time.sec}
+                    {formatTime(time.min, time.sec)}
                 </p>
                 </div>
                 <input
