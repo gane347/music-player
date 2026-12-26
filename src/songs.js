@@ -1,5 +1,3 @@
-const BASE = "https://incompetech.com/music/royalty-free";
-
 const toSeconds = (time = "") =>
   time.split(":").reduce((total, part) => total * 60 + Number(part), 0);
 
@@ -12,11 +10,22 @@ export async function getSongs(signal) {
     id: p.isrc,
     title: p.title,
     artist: "Kevin MacLeod",
-    src: `${BASE}/mp3-royaltyfree/${encodeURIComponent(p.filename)}`,
+    filename: p.filename,
     duration: toSeconds(p.length),
-    moods: p.feel?.split(",").map((m) => m.trim()) ?? [],
-    bpm: p.bpm ? Number(p.bpm) : null,
-    genre: p.genre ?? null,
     instruments: p.instruments?.split(",").map((i) => i.trim()) ?? [],
+    genre: p.genre ?? null,
+    bpm: p.bpm ? Number(p.bpm) : null,
+    description: p.description ?? null,
+    moods: p.feel?.split(",").map((m) => m.trim()) ?? [],
+    uploaded: p.uploaded ?? null,
+    isrc: p.isrc,
+    collection: p.collection ?? null,
+    sheetmusic: p.sheetmusic ?? null,
+    video: p.video ?? null,
+    itunes: p.itunes ?? null,
+    filmmusicURL: p.filmmusicURL ?? null,
+    src: p.url,
+    license: p.license ?? null,
+    credit: p.credit ?? null,
   }));
 }

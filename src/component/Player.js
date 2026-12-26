@@ -3,16 +3,17 @@ import useSound from "use-sound"; // for handling the sound
 import { AiFillPlayCircle, AiFillPauseCircle } from "react-icons/ai"; // icons for play and pause
 import { BiSkipNext, BiSkipPrevious } from "react-icons/bi"; // icons for next and previous track
 import { IconContext } from "react-icons"; // for customazing the icons
+import "./Player.css";
 
-export default function Player({ song, onEnded }) {
-    const emptySong = { title: "", artist: "", src: "" };
+export default function Player({ song, onEnded, onPlayPrevious, onPlayNext }) {
+    const emptySong = { title: "", artist: "", src: "", instruments: [], genre: "", bpm: "", description: "", uploaded: "", credit: "" };
     if (!song) song = emptySong;
 
     const [isPlaying, setIsPlaying] = useState(false);
     const [play, { pause, duration, sound }] = useSound(song.src, { onEnded });
     const [currTime, setCurrTime] = useState({
-        min: "",
-        sec: "",
+        min: "0",
+        sec: "0",
     }); // current position of the audio in minutes and seconds
 
     const [seconds, setSeconds] = useState(); // current position of the audio in seconds
@@ -46,12 +47,19 @@ export default function Player({ song, onEnded }) {
     }
     };
 
+    function formatTime(minutes, seconds) {
+        if (isNaN(minutes) || isNaN(seconds)) {
+            return "0:00";
+        }
+        const secondsFormatted = seconds < 10 ? `0${seconds}` : seconds;
+        return `${minutes}:${secondsFormatted}`;
+    }
+
     return (
         <div className="component">
-        <h2>Playing Now</h2>
         <img
             className="musicCover"
-            src={`https://picsum.photos/seed/${song.id}/200`}
+            src={song === emptySong ? `https://placehold.co/200/DDDDDD/FFF?text=No+song+playing` : `https://picsum.photos/seed/${song.id}/200`}
             alt="music cover"
         />
         <div>
@@ -61,10 +69,10 @@ export default function Player({ song, onEnded }) {
             <div>
                 <div className="time">
                 <p>
-                    {currTime.min}:{currTime.sec}
+                    {formatTime(currTime.min, currTime.sec)}
                 </p>
                 <p>
-                    {time.min}:{time.sec}
+                    {formatTime(time.min, time.sec)}
                 </p>
                 </div>
                 <input
@@ -80,7 +88,7 @@ export default function Player({ song, onEnded }) {
                 />
             </div>
         <div>
-            <button className="playButton">
+            <button className="playButton" onClick={onPlayPrevious}>
             <IconContext.Provider value={{ size: "3em", color: "#27AE60" }}>
                 <BiSkipPrevious />
             </IconContext.Provider>
@@ -98,12 +106,26 @@ export default function Player({ song, onEnded }) {
                 </IconContext.Provider>
             </button>
             )}
-            <button className="playButton">
+            <button className="playButton" onClick={() => onPlayNext(song.id)}>
             <IconContext.Provider value={{ size: "3em", color: "#27AE60" }}>
                 <BiSkipNext />
             </IconContext.Provider>
             </button>
         </div>
+        {(song !== emptySong) && (
+            <> 
+                <hr />
+                <div className="songInfo">
+                        <p> {song.description} </p>
+                        <p> uploaded: {song.uploaded} </p>
+                        <p> genre: {song.genre} </p>
+                        <p> bpm: {song.bpm} </p>
+                        <p> instruments: {song.instruments.join(", ")} </p>
+                        <p className="credit"> {song.credit} </p>
+                </div>
+            </>
+            )
+        }
         </div>
     );
 }

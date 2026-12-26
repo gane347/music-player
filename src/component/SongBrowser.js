@@ -83,7 +83,7 @@ export default function SongBrowser({ songs, currentId, onSelect }) {
         <ul className="songs">
         {visible.map((song) => (
             <li key={song.id}>
-            <button onClick={() => onSelect(song.id)} aria-current={song.id === currentId}>
+            <button onClick={() => onSelect(song.id, visible)} aria-current={song.id === currentId}>
                 {song.title}
             </button>
             </li>
