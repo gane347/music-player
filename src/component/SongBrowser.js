@@ -2,32 +2,6 @@ import { useState } from "react";
 import "./SongBrowser.css";
 import AnimatedList from "./reactbits/AnimatedList";
 
-const genreNames = {
-    2: "African",
-    3: "Blues",
-    4: "Classical",
-    5: "Contemporary",
-    6: "Disco",
-    7: "Electronica",
-    8: "Funk",
-    9: "Holiday",
-    10: "Horror",
-    11: "Jazz",
-    12: "Latin",
-    13: "Modern",
-    15: "Polka",
-    16: "Pop",
-    18: "Reggae",
-    19: "Rock",
-    20: "Silent Film Score",
-    21: "Ska",
-    22: "Soundtrack",
-    23: "Stings",
-    24: "Unclassifiable",
-    25: "World",
-    26: "Urban",
-};
-
 export default function SongBrowser({ songs, currentId, onSelect }) {
     const [filter, setFilter] = useState("Genre");
     const [mood, setMood] = useState("All moods");
@@ -70,7 +44,7 @@ export default function SongBrowser({ songs, currentId, onSelect }) {
             ))}
             {filter === "Genre" && genres.map((g) => (
                 <button key={g} onClick={() => setGenre(g)} aria-pressed={g === genre}>
-                {g === "All genres" ? g : genreNames[g]}
+                {g}
                 </button>
             ))}
             {filter === "Instruments" && instrumentList.map((i) => (
