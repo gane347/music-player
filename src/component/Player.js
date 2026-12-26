@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react"; 
-import useSound from "use-sound"; // for handling the sound
+import { useEffect, useRef, useState } from "react";
 import { AiFillPlayCircle, AiFillPauseCircle } from "react-icons/ai"; // icons for play and pause
 import { BiSkipNext, BiSkipPrevious } from "react-icons/bi"; // icons for next and previous track
 import { IconContext } from "react-icons"; // for customazing the icons
@@ -9,42 +8,34 @@ export default function Player({ song, onEnded, onPlayPrevious, onPlayNext }) {
     const emptySong = { title: "", artist: "", src: "", instruments: [], genre: "", bpm: "", description: "", uploaded: "", credit: "" };
     if (!song) song = emptySong;
 
+    const audioRef = useRef(null);
     const [isPlaying, setIsPlaying] = useState(false);
-    const [play, { pause, duration, sound }] = useSound(song.src, { onEnded });
-    const [currTime, setCurrTime] = useState({
-        min: "0",
-        sec: "0",
-    }); // current position of the audio in minutes and seconds
-
-    const [seconds, setSeconds] = useState(); // current position of the audio in seconds
+    const [currentTime, setCurrentTime] = useState(0);
+    const [duration, setDuration] = useState(0);
     const time = {
-        min: Math.floor(duration / 60 / 1000),
-        sec: Math.floor((duration / 1000) % 60),
-    }; // total duration of the audio in minutes and seconds
+        min: Math.floor(duration / 60),
+        sec: Math.floor(duration % 60),
+    };
 
     useEffect(() => {
-        const interval = setInterval(() => {
-        if (sound) {
-            setSeconds(sound.seek([])); // setting the seconds state with the current state
-            const min = Math.floor(sound.seek([]) / 60);
-            const sec = Math.floor(sound.seek([]) % 60);
-            setCurrTime({
-            min,
-            sec,
-            });
-        }
-        }, 1000);
-        return () => clearInterval(interval);
-    }, [sound]);
+        audioRef.current?.pause();
+        setIsPlaying(false);
+        setCurrentTime(0);
+        setDuration(0);
+    }, [song.src]);
 
     const playingButton = () => {
-    if (isPlaying) {
-        pause(); // this will pause the audio
-        setIsPlaying(false);
-    } else {
-        play(); // this will play the audio
-        setIsPlaying(true);
-    }
+        const audio = audioRef.current;
+        if (!audio) return;
+
+        if (audio.paused) {
+            audio.play().catch((error) => {
+                console.error("Could not play the selected song:", error);
+                setIsPlaying(false);
+            });
+        } else {
+            audio.pause();
+        }
     };
 
     function formatTime(minutes, seconds) {
@@ -69,7 +60,7 @@ export default function Player({ song, onEnded, onPlayPrevious, onPlayNext }) {
             <div>
                 <div className="time">
                 <p>
-                    {formatTime(currTime.min, currTime.sec)}
+                    {formatTime(Math.floor(currentTime / 60), Math.floor(currentTime % 60))}
                 </p>
                 <p>
                     {formatTime(time.min, time.sec)}
@@ -78,12 +69,13 @@ export default function Player({ song, onEnded, onPlayPrevious, onPlayNext }) {
                 <input
                 type="range"
                 min="0"
-                max={duration / 1000}
-                default="0"
-                value={seconds}
+                max={duration}
+                value={currentTime}
                 className="timeline"
                 onChange={(e) => {
-                    sound.seek([e.target.value]);
+                    const nextTime = Number(e.target.value);
+                    if (audioRef.current) audioRef.current.currentTime = nextTime;
+                    setCurrentTime(nextTime);
                 }}
                 />
             </div>
@@ -126,6 +118,29 @@ export default function Player({ song, onEnded, onPlayPrevious, onPlayNext }) {
             </>
             )
         }
+        <audio
+            ref={audioRef}
+            src={song.src || undefined}
+            preload="metadata"
+            onLoadedMetadata={(e) => {
+                const loadedDuration = e.currentTarget.duration;
+                setDuration(Number.isFinite(loadedDuration) ? loadedDuration : 0);
+            }}
+            onDurationChange={(e) => {
+                const loadedDuration = e.currentTarget.duration;
+                setDuration(Number.isFinite(loadedDuration) ? loadedDuration : 0);
+            }}
+            onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+            onPlay={() => setIsPlaying(true)}
+            onPause={() => setIsPlaying(false)}
+            onEnded={onEnded}
+            onError={(e) => {
+                if (e.currentTarget.error) {
+                    console.error("Could not load the selected song:", song.src, e.currentTarget.error);
+                }
+                setIsPlaying(false);
+            }}
+        />
         </div>
     );
 }
