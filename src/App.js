@@ -1,5 +1,7 @@
 import './App.css';
 import Player from './component/Player';
+import DotGrid from './component/reactbits/DotGrid';
+import WarpText from './component/reactbits/WarpText';
 import SongBrowser from './component/SongBrowser';
 import { getSongs } from "./songs";
 import { useEffect, useState } from 'react';
@@ -46,15 +48,39 @@ function App() {
 
   return (
     <div className="App">
-      <Player song={current} onEnded={playNext} onPlayPrevious={playPrevious} onPlayNext={playNext}/>
-
-      <SongBrowser
-        songs={songs}
-        currentId={current?.id}
-        onSelect={selectSong}
-        onPlayNext={addNext}
-      />
-
+      <div className="background">
+        <DotGrid />
+      </div>
+      <div className="content">
+        <div>
+          <WarpText
+            text="Kevin MacLeod's music explorer"
+            warpStrength={0.08}
+            warpScale={1.2}
+            speed={100}
+            lens="bulge"
+            pointerInfluence={0.3}
+            pointerStrength={0.13}
+            refraction={0.01}
+            chromatic={0.25}
+            idleDrift={0.2}
+            ripple={false}
+            clickRipple
+            intro={false}
+            fontSize={116}
+            fontWeight={800}
+            fontFamily="inherit"
+            letterSpacing="-0.06em" 
+          />
+          <Player song={current} onEnded={playNext} onPlayPrevious={playPrevious} onPlayNext={playNext} />
+        </div>
+        <SongBrowser
+          songs={songs}
+          currentId={current?.id}
+          onSelect={selectSong}
+          onPlayNext={addNext}
+        />
+      </div>
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./SongBrowser.css";
+import AnimatedList from "./reactbits/AnimatedList";
 
 const genreNames = {
     2: "African",
@@ -52,43 +53,64 @@ export default function SongBrowser({ songs, currentId, onSelect }) {
 
     return (
     <div className="song-browser">
-        <div className="filters">
-            <p>Filter by:</p>
-            <button key={mood} onClick={() => setFilter("Mood")} aria-pressed={filter === "Mood"}> Mood </button>
-            <button key={genre} onClick={() => setFilter("Genre")} aria-pressed={filter === "Genre"}> Genre </button>
-            <button key={instruments} onClick={() => setFilter("Instruments")} aria-pressed={filter === "Instruments"}> Instruments </button>
+        <div className="filter-container">
+            <div className="filters">
+                <p>Filter by:</p>
+                <button onClick={() => setFilter("Mood")} aria-pressed={filter === "Mood"}> Mood </button>
+                <button onClick={() => setFilter("Genre")} aria-pressed={filter === "Genre"}> Genre </button>
+                <button onClick={() => setFilter("Instruments")} aria-pressed={filter === "Instruments"}> Instruments </button>
+            </div>
+
+            <div className="filter-options">
+
+            {filter === "Mood" && moods.map((m) => (
+                <button key={m} onClick={() => setMood(m)} aria-pressed={m === mood}>
+                {m}
+                </button>
+            ))}
+            {filter === "Genre" && genres.map((g) => (
+                <button key={g} onClick={() => setGenre(g)} aria-pressed={g === genre}>
+                {g === "All genres" ? g : genreNames[g]}
+                </button>
+            ))}
+            {filter === "Instruments" && instrumentList.map((i) => (
+                <button key={i} onClick={() => 
+                    instruments.includes(i) ? setInstruments(instruments.filter((inst) => inst !== i)) : setInstruments([...instruments, i])
+                } aria-pressed={instruments.includes(i)}>
+                {i}
+                </button>
+            ))}
+            </div>
         </div>
 
-        <div className="moods">
+        <AnimatedList
+            items={visible.map((song) => ({
+                id: song.id,
+                image: `https://picsum.photos/seed/${song.id}/200`,
+                title: song.title,
+                description: song.artist,
+                meta: song.duration ? `${Math.floor(song.duration / 60)}:${String(song.duration % 60).padStart(2, "0")}` : "",
+            }))}
+            onItemSelect={(item) => onSelect(item.id, visible)}
+            animation="slide"
+            theme="dark"
+            width={420}
+            maxHeight={550}
+            radius={18}
+            gap={6}
+            stagger={0.03}
+            fadeSize={56}
+            frame
+            showGradients
+            displayScrollbar
+            selectOnHover
+            enableArrowNavigation
+            loop={false}
+            animateOnce={false}
+            initialSelectedIndex={-1}
+            currentId={currentId}
+        />
 
-        {filter === "Mood" && moods.map((m) => (
-            <button key={m} onClick={() => setMood(m)} aria-pressed={m === mood}>
-            {m}
-            </button>
-        ))}
-        {filter === "Genre" && genres.map((g) => (
-            <button key={g} onClick={() => setGenre(g)} aria-pressed={g === genre}>
-            {g === "All genres" ? g : genreNames[g]}
-            </button>
-        ))}
-        {filter === "Instruments" && instrumentList.map((i) => (
-            <button key={i} onClick={() => 
-                instruments.includes(i) ? setInstruments(instruments.filter((inst) => inst !== i)) : setInstruments([...instruments, i])
-            } aria-pressed={instruments.includes(i)}>
-            {i}
-            </button>
-        ))}
-        </div>
-
-        <ul className="songs">
-        {visible.map((song) => (
-            <li key={song.id}>
-            <button onClick={() => onSelect(song.id, visible)} aria-current={song.id === currentId}>
-                {song.title}
-            </button>
-            </li>
-        ))}
-        </ul>
     </div>
     );
 }
